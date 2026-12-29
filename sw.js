@@ -1,6 +1,6 @@
 // Hors ligne : le réseau d'abord, la copie locale sinon.
-const CACHE = 'babel-v2';
-const FILES = ['./', 'app.js', 'contenu.js', 'pods.js', 'jeu.js', 'style.css', 'manifest.webmanifest', 'fonts/bricolage.woff2', 'fonts/figtree.woff2', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple.png'];
+const CACHE = 'babel-v3';
+const FILES = ['./', 'app.js', 'contenu.js', 'contenu2.js', 'pods.js', 'jeu.js', 'style.css', 'manifest.webmanifest', 'fonts/bricolage.woff2', 'fonts/figtree.woff2', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('babel-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

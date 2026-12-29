@@ -1,6 +1,6 @@
 # Babel
 
-Une tour du savoir. Neuf étages : cyber, OSINT, anglais, mandarin, histoire, argent, relations, esprit, livres. Chaque leçon terminée allume une fenêtre.
+Une tour du savoir. Quinze étages : cyber, OSINT, anglais, mandarin, histoire, argent, relations, esprit, livres, code, sciences, philo, parole, monde, corps. Chaque leçon terminée allume une fenêtre.
 
 - Gratuit, sans compte, sans publicité. Les leçons fonctionnent hors ligne.
 - La progression et les notes restent sur l'appareil. Ce dépôt ne contient que le code.
