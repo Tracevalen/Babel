@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Babel</title>
+<meta name="description" content="Un étage par sujet, une fenêtre par leçon."><meta name="theme-color" content="#201a4a">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple.png"><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<section id="v-jour"></section><section id="v-tour" hidden></section><section id="v-revoir" hidden></section><section id="v-ecoute" hidden></section><section id="v-moi" hidden></section>
+</main>
+<div id="mini" hidden><button id="mi-p" aria-label="Pause"></button><div><strong id="mi-t"></strong><div class="bar"><i id="mi-b"></i></div></div><button id="mi-n" aria-label="Passage suivant"></button><button id="mi-x" aria-label="Arrêter"></button></div>
+<nav id="nav"></nav>
+<div id="pl" hidden role="dialog" aria-modal="true" aria-label="Leçon"><header><button id="pl-x" aria-label="Quitter la leçon"></button><div class="bar"><i id="pl-b"></i></div></header><div id="pl-c"></div><footer id="pl-f"></footer></div>
+<dialog id="dg"><div id="dg-c"></div></dialog><div id="toast" role="status"></div>
+<script src="contenu.js"></script><script src="app.js"></script></body></html>
