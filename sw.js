@@ -1,17 +1,22 @@
-// Hors ligne : le réseau d'abord, la copie locale sinon.
-const CACHE = 'babel-v7';
-const FILES = ['./', 'app.js', 'contenu.js', 'contenu2.js', 'pods.js', 'jeu.js', 'aventure.js', 'cartes.js', 'defis.js', 'style.css', 'manifest.webmanifest', 'fonts/bricolage.woff2', 'fonts/figtree.woff2', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple.png'];
-self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
+// Chaque version est téléchargée en entier avant de servir : jamais de mélange entre deux versions.
+const V = 8, CACHE = 'babel-v' + V;
+const CODE = ['app.js', 'contenu.js', 'contenu2.js', 'pods.js', 'jeu.js', 'aventure.js', 'cartes.js', 'defis.js', 'style.css'].map(f => f + '?v=' + V);
+const FILES = [...CODE, 'manifest.webmanifest', 'fonts/bricolage.woff2', 'fonts/figtree.woff2', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple.png'];
+self.addEventListener('install', e => e.waitUntil((async () => {
+  const c = await caches.open(CACHE);
+  const p = await fetch('./?v=' + V, { cache: 'reload' });
+  // la page doit être celle de cette version, sinon on réessaiera plus tard
+  if (!p.ok || !(await p.clone().text()).includes('app.js?v=' + V)) throw new Error('page pas encore à jour');
+  await c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })));
+  await c.put('./', p);
+  await self.skipWaiting();
+})()));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('babel-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
-  if (e.request.method !== 'GET' || u.origin !== location.origin) return;
+  if (e.request.method !== 'GET' || u.origin !== location.origin || u.pathname.endsWith('.apk')) return;
   e.respondWith((async () => {
-    const c = await caches.open(CACHE), key = e.request.mode === 'navigate' ? './' : e.request;
-    try {
-      const r = await fetch(e.request, { cache: 'no-cache', signal: AbortSignal.timeout(4000) });
-      if (r.ok) c.put(key, r.clone());
-      return r;
-    } catch { return (await c.match(key)) || Response.error(); }
+    const c = await caches.open(CACHE);
+    return (await c.match(e.request.mode === 'navigate' ? './' : e.request)) || fetch(e.request);
   })());
 });
