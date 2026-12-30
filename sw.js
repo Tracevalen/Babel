@@ -1,5 +1,5 @@
 // Chaque version est téléchargée en entier avant de servir : jamais de mélange entre deux versions.
-const V = 9, CACHE = 'babel-v' + V;
+const V = 10, CACHE = 'babel-v' + V;
 const CODE = ['app.js', 'contenu.js', 'contenu2.js', 'pods.js', 'jeu.js', 'aventure.js', 'cartes.js', 'defis.js', 'pacte.js', 'style.css'].map(f => f + '?v=' + V);
 const FILES = [...CODE, 'manifest.webmanifest', 'fonts/bricolage.woff2', 'fonts/figtree.woff2', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple.png'];
 self.addEventListener('install', e => e.waitUntil((async () => {

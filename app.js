@@ -1,4 +1,4 @@
-const VER=9,TP=.42/DOM.length,KEY='babel-db',DR=window.BabelAndroid,$=i=>document.getElementById(i);
+const VER=10,TP=.42/DOM.length,KEY='babel-db',DR=window.BabelAndroid,$=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`(.+?)`/g,'<code>$1</code>');
 const pl=(n,w)=>`${n.toLocaleString('fr-FR')} ${w}${n>1?'s':''}`,dt=s=>new Date(s+'T12:00'),iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,today=()=>iso(new Date()),add=(s,n)=>{const d=dt(s);d.setDate(d.getDate()+n);return iso(d)};
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a},pick=(a,n)=>shuf(a).slice(0,n);
